@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Imperial Barber Club | Estilo, Precisão e Presença</title>
+  <meta name="description" content="Barbearia premium com cortes modernos, barba, acabamento impecável e experiência completa. Conheça nossos barbeiros, cortes, valores e localização." />
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --bg-2:#121219;
+      --card:#171720;
+      --card-2:#1d1d28;
+      --gold:#c8a96b;
+      --gold-2:#e7c98a;
+      --white:#f5f5f7;
+      --muted:#b9bcc6;
+      --line:rgba(255,255,255,.08);
+      --shadow:0 20px 40px rgba(0,0,0,.35);
+      --radius:22px;
+      --radius-sm:14px;
+      --container:min(1180px, calc(100% - 32px));
+      --transition:.35s ease;
+    }
+
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(200,169,107,.15), transparent 26%),
+        radial-gradient(circle at left center, rgba(200,169,107,.08), transparent 22%),
+        linear-gradient(180deg, #0a0a0d 0%, #0d0d12 100%);
+      color:var(--white);
+      overflow-x:hidden;
+    }
+
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button{font:inherit}
+    section{padding:90px 0;position:relative}
+    .container{width:var(--container);margin:0 auto}
+    .section-tag{
+      display:inline-flex;align-items:center;gap:10px;
+      color:var(--gold-2);
+      background:rgba(200,169,107,.08);
+      border:1px solid rgba(200,169,107,.18);
+      padding:10px 16px;border-radius:999px;
+      font-size:.92rem;font-weight:700;letter-spacing:.04em;
+      text-transform:uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .section-tag::before{
+      content:"";
+      width:8px;height:8px;border-radius:999px;
+      background:var(--gold);
+      box-shadow:0 0 14px var(--gold);
+    }
+    .section-head{
+      margin:18px 0 26px;
+      display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:18px;
+    }
+    .section-head h2{
+      font-size:clamp(2rem, 4vw, 3.2rem);
+      line-height:1.05;
+      letter-spacing:-.03em;
+      max-width:700px;
+    }
+    .section-head p{
+      max-width:520px;color:var(--muted);line-height:1.7;
+    }
+
+    .blur-orb{
+      position:absolute;inset:auto;
+      width:300px;height:300px;border-radius:50%;
+      background:radial-gradient(circle, rgba(200,169,107,.18), transparent 70%);
+      filter:blur(10px);pointer-events:none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1{top:40px;right:-80px}
+    .orb-2{bottom:0;left:-100px}
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-18px)}
+    }
+
+    /* Header */
+    header{
+      position:fixed;top:0;left:0;width:100%;
+      z-index:1000;
+      background:rgba(8,8,12,.55);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid transparent;
+      transition:var(--transition);
+    }
+    header.scrolled{
+      background:rgba(8,8,12,.88);
+      border-color:var(--line);
+      box-shadow:0 10px 30px rgba(0,0,0,.15);
+    }
+    .nav{
+      width:var(--container);margin:0 auto;
+      display:flex;justify-content:space-between;align-items:center;
+      min-height:78px;gap:20px;
+    }
+    .brand{
+      display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.02em;
+    }
+    .brand-mark{
+      width:48px;height:48px;border-radius:16px;
+      background:linear-gradient(135deg, #f0d39c, #a67f43);
+      display:grid;place-items:center;
+      color:#0f0f12;font-size:1.2rem;font-weight:900;
+      box-shadow:0 12px 28px rgba(200,169,107,.26);
+    }
+    .brand small{display:block;color:var(--muted);font-size:.72rem;font-weight:600}
+    .brand strong{display:block;font-size:1.05rem}
+    .nav-links{
+      display:flex;gap:26px;align-items:center;
+    }
+    .nav-links a{
+      color:#ebecf0;font-weight:600;font-size:.96rem;position:relative;
+    }
+    .nav-links a::after{
+      content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;
+      background:var(--gold);transition:var(--transition);
+    }
+    .nav-links a:hover::after{width:100%}
+    .nav-actions{
+      display:flex;align-items:center;gap:12px;
+    }
+    .btn{
+      border:none;cursor:pointer;border-radius:999px;
+      padding:15px 22px;font-weight:800;transition:var(--transition);
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    }
+    .btn-primary{
+      color:#111;
+      background:linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow:0 14px 32px rgba(200,169,107,.28);
+    }
+    .btn-primary:hover{transform:translateY(-2px);filter:saturate(1.05)}
+    .btn-outline{
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--white);
+      background:rgba(255,255,255,.02);
+    }
+    .btn-outline:hover{
+      background:rgba(255,255,255,.05);
+      border-color:rgba(200,169,107,.4);
+    }
+    .menu-btn{
+      display:none;width:48px;height:48px;border-radius:14px;
+      border:1px solid var(--line);background:rgba(255,255,255,.03);
+      color:#fff;font-size:1.2rem;cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{
+      padding-top:130px;
+      min-height:100vh;
+      display:flex;align-items:center;
+    }
+    .hero-grid{
+      width:var(--container);margin:0 auto;
+      display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;
+    }
+    .eyebrow{
+      color:var(--gold-2);font-weight:800;letter-spacing:.12em;
+      text-transform:uppercase;font-size:.8rem;margin-bottom:18px;
+    }
+    .hero h1{
+      font-size:clamp(2.8rem, 7vw, 5.4rem);
+      line-height:.95;letter-spacing:-.05em;
+      max-width:760px;
+    }
+    .hero h1 span{
+      background:linear-gradient(135deg, #fff, var(--gold-2));
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+    }
+    .hero p{
+      margin:22px 0 30px;
+      max-width:640px;
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.8;
+    }
+    .hero-actions{
+      display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px;
+    }
+    .hero-stats{
+      display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;
+      max-width:720px;
+    }
+    .stat{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:20px;padding:20px;
+      box-shadow:var(--shadow);
+    }
+    .stat strong{
+      display:block;font-size:1.7rem;color:var(--gold-2);margin-bottom:6px;
+    }
+    .stat span{color:var(--muted);font-size:.95rem}
+
+    .hero-visual{
+      position:relative;
+    }
+    .main-card{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:30px;
+      overflow:hidden;
+      min-height:640px;
+      box-shadow:0 30px 60px rgba(0,0,0,.38);
+    }
+    .main-card img{
+      width:100%;height:640px;object-fit:cover;
+      transform:scale(1.06);
+      filter:contrast(1.03) saturate(.96) brightness(.82);
+    }
+    .main-card::after{
+      content:"";
+      position:absolute;inset:0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,.55)),
+        linear-gradient(135deg, rgba(200,169,107,.12), transparent 34%);
+    }
+    .floating-card{
+      position:absolute;
+      background:rgba(17,17,24,.9);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:22px;
+      padding:18px;
+      backdrop-filter: blur(10px);
+      box-shadow:var(--shadow);
+    }
+    .floating-card.top{
+      top:28px;right:-18px;max-width:240px;
+    }
+    .floating-card.bottom{
+      left:-22px;bottom:24px;max-width:260px;
+    }
+    .floating-card h4{margin-bottom:8px}
+    .floating-card p{color:var(--muted);font-size:.92rem;line-height:1.6}
+    .rating{
+      display:flex;align-items:center;gap:8px;color:#ffe7b1;
+      font-weight:800;margin-top:10px;
+    }
+    .floating-mini{
+      display:flex;align-items:center;gap:14px;margin-top:14px;
+    }
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:10px 14px;border-radius:999px;
+      background:rgba(200,169,107,.12);
+      border:1px solid rgba(200,169,107,.18);
+      color:var(--gold-2);font-weight:700;font-size:.85rem;
+    }
+
+    /* About */
+    .about-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:28px;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:30px;
+      box-shadow:var(--shadow);
+    }
+    .panel p{color:var(--muted);line-height:1.8}
+    .check-list{
+      display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:24px;
+    }
+    .check-item{
+      display:flex;gap:12px;align-items:flex-start;
+      background:rgba(255,255,255,.02);
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:16px;padding:16px;
+    }
+    .check-icon{
+      min-width:34px;height:34px;border-radius:10px;
+      display:grid;place-items:center;
+      background:rgba(200,169,107,.12);color:var(--gold-2);font-weight:900;
+    }
+    .hours{
+      display:grid;gap:14px;margin-top:24px;
+    }
+    .hour-row{
+      display:flex;justify-content:space-between;gap:20px;
+      padding:16px 18px;border-radius:16px;
+      background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+    }
+    .hour-row span:last-child{color:var(--gold-2);font-weight:700}
+
+    /* Cuts */
+    .cuts-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    }
+    .cut-card{
+      position:relative;overflow:hidden;border-radius:24px;
+      min-height:340px;border:1px solid rgba(255,255,255,.08);
+      background:#0f1015;box-shadow:var(--shadow);
+      transform:translateY(0);
+      transition:var(--transition);
+    }
+    .cut-card:hover{transform:translateY(-8px)}
+    .cut-card img{
+      width:100%;height:100%;object-fit:cover;filter:brightness(.72);
+      transition:transform .5s ease;
+    }
+    .cut-card:hover img{transform:scale(1.07)}
+    .cut-card .overlay{
+      position:absolute;inset:0;
+      padding:26px;display:flex;flex-direction:column;justify-content:end;
+      background:linear-gradient(180deg, rgba(0,0,0,.06), rgba(0,0,0,.8));
+    }
+    .cut-card h3{font-size:1.55rem}
+    .cut-card p{color:#d4d7dd;line-height:1.6;margin:10px 0 16px}
+    .cut-meta{display:flex;flex-wrap:wrap;gap:10px}
+    .badge{
+      background:rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius:999px;padding:8px 12px;font-size:.84rem;
+      color:#fff;
+    }
+
+    /* Carousel */
+    .carousel-wrap{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:30px;padding:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .carousel-track{
+      display:flex;transition:transform .55s ease;
+    }
+    .slide{
+      min-width:100%;
+      display:grid;grid-template-columns:1.1fr .9fr;gap:24px;
+      align-items:center;
+    }
+    .slide-image{
+      overflow:hidden;border-radius:24px;min-height:440px;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .slide-image img{
+      width:100%;height:440px;object-fit:cover;
+    }
+    .slide-content{
+      padding:10px 8px;
+    }
+    .slide-content h3{
+      font-size:clamp(2rem, 4vw, 3rem);
+      line-height:1.04;
+      margin-bottom:12px;
+    }
+    .slide-content p{
+      color:var(--muted);line-height:1.8;margin-bottom:18px;
+    }
+    .quote{
+      border-left:3px solid var(--gold);
+      padding-left:16px;color:#efe6d1;
+      font-style:italic;margin-bottom:20px;
+    }
+    .carousel-controls{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;
+    }
+    .dots{display:flex;gap:10px;flex-wrap:wrap}
+    .dot{
+      width:12px;height:12px;border-radius:999px;border:none;cursor:pointer;
+      background:rgba(255,255,255,.16);transition:var(--transition);
+    }
+    .dot.active{width:34px;background:var(--gold);border-radius:999px}
+    .carousel-buttons{display:flex;gap:10px}
+    .icon-btn{
+      width:50px;height:50px;border-radius:16px;border:1px solid var(--line);
+      background:rgba(255,255,255,.03);color:#fff;cursor:pointer;transition:var(--transition);
+    }
+    .icon-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(200,169,107,.4)}
+
+    /* Services + prices */
+    .services-grid{
+      display:grid;grid-template-columns:1fr .9fr;gap:24px;
+    }
+    .service-list{display:grid;gap:14px}
+    .service-item{
+      display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+      padding:18px;border-radius:18px;border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+    }
+    .service-icon{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(200,169,107,.12);color:var(--gold-2);font-size:1.2rem;
+    }
+    .service-item h4{margin-bottom:6px}
+    .service-item p{color:var(--muted);font-size:.94rem}
+    .price{
+      color:var(--gold-2);font-size:1.25rem;font-weight:900;white-space:nowrap;
+    }
+    .price-panel{
+      background:
+        linear-gradient(180deg, rgba(200,169,107,.1), rgba(255,255,255,.02));
+      border:1px solid rgba(200,169,107,.2);
+    }
+    .price-panel ul{
+      list-style:none;display:grid;gap:14px;margin:22px 0;
+    }
+    .price-panel li{
+      display:flex;justify-content:space-between;gap:12px;
+      padding-bottom:12px;border-bottom:1px dashed rgba(255,255,255,.12);
+      color:var(--muted);
+    }
+    .price-panel li strong{color:#fff}
+    .highlight-box{
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      padding:18px;margin-top:18px;
+    }
+    .highlight-box h4{margin-bottom:10px}
+    .highlight-box p{color:var(--muted);line-height:1.7}
+
+    /* Team */
+    .team-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    }
+    .team-card{
+      border-radius:24px;overflow:hidden;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid var(--line);box-shadow:var(--shadow);
+      transition:var(--transition);
+    }
+    .team-card:hover{transform:translateY(-8px)}
+    .team-image{
+      position:relative;height:340px;overflow:hidden;
+    }
+    .team-image img{
+      width:100%;height:100%;object-fit:cover;filter:brightness(.82);
+      transition:transform .55s ease;
+    }
+    .team-card:hover img{transform:scale(1.06)}
+    .team-role{
+      position:absolute;left:16px;bottom:16px;
+      padding:10px 14px;border-radius:999px;background:rgba(11,11,15,.75);
+      border:1px solid rgba(255,255,255,.1);backdrop-filter: blur(10px);
+      color:var(--gold-2);font-weight:700;font-size:.88rem;
+    }
+    .team-body{padding:22px}
+    .team-body h3{font-size:1.35rem}
+    .team-body p{margin:12px 0 16px;color:var(--muted);line-height:1.7}
+    .skills{
+      display:flex;flex-wrap:wrap;gap:10px;
+    }
+
+    /* Testimonials */
+    .testimonial-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+    }
+    .testimonial{
+      padding:24px;border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    .stars{color:#ffd98b;font-size:1.05rem;margin-bottom:12px}
+    .testimonial p{color:var(--muted);line-height:1.8;margin-bottom:18px}
+    .client{
+      display:flex;align-items:center;gap:12px;
+    }
+    .client-avatar{
+      width:46px;height:46px;border-radius:50%;
+      background:linear-gradient(135deg, var(--gold-2), var(--gold));
+      color:#111;display:grid;place-items:center;font-weight:900;
+    }
+
+    /* Gallery */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      grid-auto-rows:220px;
+      gap:16px;
+    }
+    .gallery-item{
+      overflow:hidden;border-radius:22px;border:1px solid rgba(255,255,255,.08);
+      box-shadow:var(--shadow);position:relative;
+    }
+    .gallery-item.large{grid-row:span 2}
+    .gallery-item img{
+      width:100%;height:100%;object-fit:cover;transition:transform .55s ease;
+      filter:brightness(.84);
+    }
+    .gallery-item:hover img{transform:scale(1.08)}
+    .gallery-item::after{
+      content:"";position:absolute;inset:0;
+      background:linear-gradient(180deg, transparent 45%, rgba(0,0,0,.55));
+    }
+
+    /* CTA */
+    .cta{
+      padding:0 0 90px;
+    }
+    .cta-box{
+      border-radius:32px;overflow:hidden;position:relative;
+      border:1px solid rgba(200,169,107,.18);
+      background:
+        radial-gradient(circle at top right, rgba(200,169,107,.18), transparent 34%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      padding:38px;
+      box-shadow:0 26px 50px rgba(0,0,0,.32);
+    }
+    .cta-box h2{font-size:clamp(2rem,4vw,3.4rem);max-width:760px;line-height:1.05}
+    .cta-box p{color:var(--muted);margin:16px 0 26px;max-width:680px;line-height:1.8}
+    .cta-actions{display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Contact */
+    .contact-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:24px;
+    }
+    .info-list{display:grid;gap:14px;margin-top:18px}
+    .info-item{
+      display:flex;gap:14px;padding:18px;border-radius:18px;
+      border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);
+    }
+    .info-icon{
+      width:50px;height:50px;border-radius:16px;
+      display:grid;place-items:center;
+      background:rgba(200,169,107,.12);color:var(--gold-2);font-size:1.1rem;
+      flex-shrink:0;
+    }
+    .map-box{
+      border-radius:24px;overflow:hidden;min-height:100%;
+      border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);
+      background:#111;
+    }
+    .map-box iframe{width:100%;height:100%;min-height:460px;border:0;filter:grayscale(.2) contrast(1.08)}
+
+    /* Footer */
+    footer{
+      padding:30px 0 40px;border-top:1px solid var(--line);
+      background:rgba(255,255,255,.015);
+    }
+    .footer-grid{
+      width:var(--container);margin:0 auto;
+      display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;
+    }
+    .footer-grid p{color:var(--muted)}
+    .socials{display:flex;gap:12px}
+    .social{
+      width:46px;height:46px;border-radius:14px;
+      display:grid;place-items:center;border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);transition:var(--transition);
+    }
+    .social:hover{transform:translateY(-3px);border-color:rgba(200,169,107,.35)}
+
+    /* Reveal */
+    .reveal{
+      opacity:0;transform:translateY(22px);transition:.7s ease;
+    }
+    .reveal.show{
+      opacity:1;transform:translateY(0);
+    }
+
+    /* Floating whatsapp */
+    .whats{
+      position:fixed;right:18px;bottom:18px;z-index:999;
+      width:62px;height:62px;border-radius:50%;
+      display:grid;place-items:center;font-size:1.35rem;
+      color:#111;
+      background:linear-gradient(135deg, var(--gold-2), var(--gold));
+      box-shadow:0 18px 34px rgba(200,169,107,.32);
+      border:none;cursor:pointer;
+      transition:var(--transition);
+    }
+    .whats:hover{transform:translateY(-4px) scale(1.02)}
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .hero-grid,
+      .about-grid,
+      .services-grid,
+      .contact-grid,
+      .slide{grid-template-columns:1fr}
+      .cuts-grid,
+      .team-grid,
+      .testimonial-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-stats{grid-template-columns:repeat(3,1fr)}
+      .gallery-grid{grid-template-columns:1fr 1fr}
+      .gallery-item.large{grid-row:span 1}
+      .main-card{min-height:560px}
+      .main-card img{height:560px}
+      .floating-card.top{right:18px}
+      .floating-card.bottom{left:18px}
+    }
+
+    @media (max-width: 860px){
+      .nav-links,
+      .nav-actions .btn{
+        display:none;
+      }
+      .menu-btn{display:grid;place-items:center}
+      .nav-links.mobile-open{
+        position:absolute;top:86px;left:16px;right:16px;
+        display:flex;flex-direction:column;align-items:flex-start;gap:18px;
+        padding:24px;border-radius:22px;
+        background:rgba(12,12,18,.98);
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:var(--shadow);
+      }
+      .nav-actions.mobile-open{
+        position:absolute;top:360px;left:16px;right:16px;
+        display:flex;
+      }
+      .hero{padding-top:120px}
+      .hero-stats{grid-template-columns:1fr}
+      .cuts-grid,
+      .team-grid,
+      .testimonial-grid,
+      .check-list{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr}
+      .carousel-wrap{padding:18px}
+      .slide-image img{height:320px}
+      .cta-box{padding:28px}
+    }
+
+    @media (max-width: 560px){
+      .section-head h2{font-size:2rem}
+      .hero h1{font-size:2.8rem}
+      .main-card{min-height:440px}
+      .main-card img{height:440px}
+      .floating-card{
+        position:relative;left:auto;right:auto;top:auto;bottom:auto;
+        max-width:none;margin-top:14px;
+      }
+      .brand-mark{width:44px;height:44px}
+      .service-item{grid-template-columns:1fr;align-items:flex-start}
+      .price{font-size:1.1rem}
+      .footer-grid{align-items:flex-start}
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <nav class="nav">
+      <a href="#inicio" class="brand" aria-label="Imperial Barber Club">
+        <div class="brand-mark">IB</div>
+        <div>
+          <small>Barbearia premium</small>
+          <strong>Imperial Barber Club</strong>
+        </div>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#cortes">Cortes</a>
+        <a href="#portfolio">Destaques</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#localizacao">Localização</a>
+      </div>
+
+      <div class="nav-actions" id="navActions">
+        <a class="btn btn-outline" href="#valores">Ver valores</a>
+        <a class="btn btn-primary" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio%20na%20barbearia." target="_blank" rel="noopener">Agendar agora</a>
+      </div>
+
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="blur-orb orb-1"></div>
+      <div class="blur-orb orb-2"></div>
+
+      <div class="hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Estilo de alto nível</div>
+          <h1>Mais do que corte. <span>Presença, identidade e respeito.</span></h1>
+          <p>
+            Na Imperial Barber Club, cada detalhe foi pensado para entregar uma experiência premium:
+            cortes modernos, acabamento refinado, barba alinhada, ambiente sofisticado e barbeiros que
+            entendem exatamente o seu estilo. Aqui o visual não é só bonito — é marcante.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20marcar%20um%20hor%C3%A1rio." class="btn btn-primary" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+            <a href="#portfolio" class="btn btn-outline">Ver cortes em destaque</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <strong>+5.000</strong>
+              <span>Clientes atendidos com excelência</span>
+            </div>
+            <div class="stat">
+              <strong>4,9/5</strong>
+              <span>Avaliação média de satisfação</span>
+            </div>
+            <div class="stat">
+              <strong>+20</strong>
+              <span>Estilos e finalizações disponíveis</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="main-card">
+            <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?auto=format&fit=crop&w=1200&q=80" alt="Barbeiro finalizando corte masculino moderno">
+          </div>
+
+          <div class="floating-card top">
+            <h4>Experiência premium</h4>
+            <p>Ambiente moderno, atendimento preciso e visual de respeito do início ao acabamento.</p>
+            <div class="rating">★★★★★ <span>Mais estilo em cada detalhe</span></div>
+          </div>
+
+          <div class="floating-card bottom">
+            <div class="chip">Especialistas em fade</div>
+            <div class="floating-mini">
+              <div>
+                <h4>Cortes em alta</h4>
+                <p>Low fade, mid fade, high fade, social, americano, buzz cut, taper e muito mais.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre">
+      <div class="container">
+        <div class="section-tag reveal">Sobre a barbearia</div>
+        <div class="section-head reveal">
+          <h2>Uma barbearia criada para quem valoriza visual forte, cuidado real e atendimento profissional.</h2>
+          <p>
+            Trabalhamos com técnica, visão estética e consistência. Cada cliente recebe atenção personalizada
+            para sair daqui com o corte certo para o seu rosto, estilo de vida e presença.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="panel reveal">
+            <h3 style="font-size:1.7rem;margin-bottom:14px;">O que você encontra aqui</h3>
+            <p>
+              Nossa proposta é unir tradição da barbearia clássica com o acabamento moderno que domina as referências
+              atuais. Do degradê perfeito ao alinhamento da barba, tudo é executado com padrão profissional.
+            </p>
+
+            <div class="check-list">
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <div>
+                  <h4>Atendimento personalizado</h4>
+                  <p>Indicação do corte ideal para o seu perfil.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <div>
+                  <h4>Acabamento premium</h4>
+                  <p>Nuca, risca, contorno e detalhes impecáveis.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <div>
+                  <h4>Produtos de qualidade</h4>
+                  <p>Pomadas, óleos e finalizadores de alto nível.</p>
+                </div>
+              </div>
+              <div class="check-item">
+                <div class="check-icon">✓</div>
+                <div>
+                  <h4>Ambiente moderno</h4>
+                  <p>Conforto, estilo e experiência diferenciada.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel reveal">
+            <h3 style="font-size:1.7rem;margin-bottom:14px;">Horário de funcionamento</h3>
+            <p>Atendimento pensado para encaixar na sua rotina durante a semana e no fim de semana.</p>
+
+            <div class="hours">
+              <div class="hour-row"><span>Segunda a Sexta</span><span>09:00 - 20:00</span></div>
+              <div class="hour-row"><span>Sábado</span><span>09:00 - 18:00</span></div>
+              <div class="hour-row"><span>Domingo</span><span>Fechado</span></div>
+              <div class="hour-row"><span>Feriados</span><span>Consultar agenda</span></div>
+            </div>
+
+            <a href="#localizacao" class="btn btn-primary" style="margin-top:22px;">Ver localização</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cortes">
+      <div class="container">
+        <div class="section-tag reveal">Tipos de cortes</div>
+        <div class="section-head reveal">
+          <h2>Modelos que estão em alta e cortes clássicos que nunca perdem o impacto.</h2>
+          <p>
+            Escolha o estilo que mais combina com você ou use essa seção como referência para chegar
+            na barbearia já sabendo o visual que quer.
+          </p>
+        </div>
+
+        <div class="cuts-grid">
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1517832606299-7ae9b720a186?auto=format&fit=crop&w=1200&q=80" alt="Corte low fade masculino">
+            <div class="overlay">
+              <h3>Low Fade</h3>
+              <p>Degradê baixo e elegante, perfeito para quem quer um visual moderno sem exagero.</p>
+              <div class="cut-meta">
+                <span class="badge">Discreto</span>
+                <span class="badge">Moderno</span>
+                <span class="badge">Versátil</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=80" alt="Corte mid fade masculino">
+            <div class="overlay">
+              <h3>Mid Fade</h3>
+              <p>Equilíbrio perfeito entre presença e limpeza. Um dos cortes mais pedidos atualmente.</p>
+              <div class="cut-meta">
+                <span class="badge">Equilibrado</span>
+                <span class="badge">Atual</span>
+                <span class="badge">Popular</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=1200&q=80" alt="Corte high fade masculino">
+            <div class="overlay">
+              <h3>High Fade</h3>
+              <p>Marcante e agressivo na medida certa, ideal para quem quer um visual mais forte.</p>
+              <div class="cut-meta">
+                <span class="badge">Impactante</span>
+                <span class="badge">Limpo</span>
+                <span class="badge">Estiloso</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1599351431613-18ef1fdd27e1?auto=format&fit=crop&w=1200&q=80" alt="Corte taper fade masculino">
+            <div class="overlay">
+              <h3>Taper Fade</h3>
+              <p>Acabamento mais suave nas laterais e nuca, ótimo para um resultado refinado.</p>
+              <div class="cut-meta">
+                <span class="badge">Refinado</span>
+                <span class="badge">Social</span>
+                <span class="badge">Premium</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80" alt="Buzz cut masculino">
+            <div class="overlay">
+              <h3>Buzz Cut</h3>
+              <p>Minimalista, firme e moderno. Um estilo limpo que valoriza traços marcantes.</p>
+              <div class="cut-meta">
+                <span class="badge">Prático</span>
+                <span class="badge">Forte</span>
+                <span class="badge">Masculino</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cut-card reveal">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=1200&q=80" alt="Corte social masculino">
+            <div class="overlay">
+              <h3>Social / Clássico</h3>
+              <p>Elegância atemporal para quem busca presença, organização e estilo limpo.</p>
+              <div class="cut-meta">
+                <span class="badge">Clássico</span>
+                <span class="badge">Elegante</span>
+                <span class="badge">Profissional</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <div class="container">
+        <div class="section-tag reveal">Carrossel em destaque</div>
+        <div class="section-head reveal">
+          <h2>Veja alguns estilos, ambientes e resultados que representam a experiência da barbearia.</h2>
+          <p>
+            Esse carrossel foi pensado para valorizar o visual da marca e mostrar a sensação premium do atendimento.
+          </p>
+        </div>
+
+        <div class="carousel-wrap reveal">
+          <div class="carousel-track" id="carouselTrack">
+            <article class="slide">
+              <div class="slide-image">
+                <img src="https://images.unsplash.com/photo-1512690459411-b0fdc5d0b58d?auto=format&fit=crop&w=1400&q=80" alt="Corte fade com acabamento detalhado">
+              </div>
+              <div class="slide-content">
+                <div class="section-tag" style="margin-bottom:16px;">Visual premium</div>
+                <h3>Fade limpo, linhas alinhadas e acabamento de presença.</h3>
+                <p>
+                  Um corte bem executado muda a postura, a confiança e a primeira impressão.
+                  Nosso foco é fazer o cliente sair renovado e com um visual realmente marcante.
+                </p>
+                <div class="quote">“Não é só cortar. É construir estilo.”</div>
+                <a href="#servicos" class="btn btn-primary">Ver serviços</a>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-image">
+                <img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?auto=format&fit=crop&w=1400&q=80" alt="Ambiente interno moderno de barbearia">
+              </div>
+              <div class="slide-content">
+                <div class="section-tag" style="margin-bottom:16px;">Ambiente</div>
+                <h3>Espaço moderno, confortável e pensado para uma experiência completa.</h3>
+                <p>
+                  Cada detalhe do ambiente ajuda a reforçar a proposta da marca:
+                  atendimento forte, estrutura bonita e sensação de exclusividade.
+                </p>
+                <div class="quote">“O cliente sente o padrão antes mesmo do corte começar.”</div>
+                <a href="#localizacao" class="btn btn-outline">Conhecer localização</a>
+              </div>
+            </article>
+
+            <article class="slide">
+              <div class="slide-image">
+                <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1400&q=80" alt="Barbeiro modelando barba">
+              </div>
+              <div class="slide-content">
+                <div class="section-tag" style="margin-bottom:16px;">Precisão</div>
+                <h3>Barba desenhada, contorno preciso e finalização profissional.</h3>
+                <p>
+                  Da navalha ao produto finalizador, tudo entra para compor um resultado de alto nível
+                  e um visual muito mais imponente.
+                </p>
+                <div class="quote">“Detalhe bem feito é o que separa o normal do memorável.”</div>
+                <a href="https://wa.me/5511999999999?text=Quero%20saber%20mais%20sobre%20barba%20e%20acabamento." class="btn btn-primary" target="_blank" rel="noopener">Falar com a equipe</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="carousel-controls">
+            <div class="dots" id="dots"></div>
+            <div class="carousel-buttons">
+              <button class="icon-btn" id="prevBtn" aria-label="Slide anterior">←</button>
+              <button class="icon-btn" id="nextBtn" aria-label="Próximo slide">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicos">
+      <div class="container">
+        <div class="section-tag reveal">Serviços e valores</div>
+        <div class="section-head reveal">
+          <h2>Serviços completos para elevar o visual e manter seu estilo sempre em dia.</h2>
+          <p>
+            Aqui você pode apresentar os valores da barbearia de forma clara, organizada e profissional.
+            Os preços abaixo são exemplos e podem ser alterados facilmente.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-list">
+            <div class="service-item reveal">
+              <div class="service-icon">✂</div>
+              <div>
+                <h4>Corte tradicional / moderno</h4>
+                <p>Corte completo com acabamento premium, contorno e finalização.</p>
+              </div>
+              <div class="price">R$ 35</div>
+            </div>
+
+            <div class="service-item reveal">
+              <div class="service-icon">🪒</div>
+              <div>
+                <h4>Barba completa</h4>
+                <p>Desenho, alinhamento, navalha e finalização com produto específico.</p>
+              </div>
+              <div class="price">R$ 25</div>
+            </div>
+
+            <div class="service-item reveal">
+              <div class="service-icon">🔥</div>
+              <div>
+                <h4>Corte + barba</h4>
+                <p>Pacote completo para renovação total do visual.</p>
+              </div>
+              <div class="price">R$ 55</div>
+            </div>
+
+            <div class="service-item reveal">
+              <div class="service-icon">⭐</div>
+              <div>
+                <h4>Sobrancelha</h4>
+                <p>Design limpo e natural para valorizar o rosto sem exagero.</p>
+              </div>
+              <div class="price">R$ 10</div>
+            </div>
+
+            <div class="service-item reveal">
+              <div class="service-icon">💈</div>
+              <div>
+                <h4>Platinado / pigmentação</h4>
+                <p>Serviços estéticos sob avaliação e orçamento personalizado.</p>
+              </div>
+              <div class="price">Consultar</div>
+            </div>
+          </div>
+
+          <aside class="panel price-panel reveal" id="valores">
+            <h3 style="font-size:1.8rem;">Tabela rápida</h3>
+            <p style="margin-top:10px;color:var(--muted);line-height:1.8;">
+              Ideal para quem quer visualizar rápido os principais serviços da casa.
+            </p>
+
+            <ul>
+              <li><strong>Low Fade / Mid Fade / High Fade</strong><span>R$ 35</span></li>
+              <li><strong>Corte social / clássico</strong><span>R$ 35</span></li>
+              <li><strong>Buzz Cut / Taper</strong><span>R$ 30</span></li>
+              <li><strong>Barba desenhada</strong><span>R$ 25</span></li>
+              <li><strong>Corte + Barba</strong><span>R$ 55</span></li>
+              <li><strong>Sobrancelha</strong><span>R$ 10</span></li>
+            </ul>
+
+            <div class="highlight-box">
+              <h4>Plano de presença mensal</h4>
+              <p>
+                Você também pode oferecer um plano fixo com 2 ou 4 atendimentos por mês,
+                criando fidelização e receita recorrente para a barbearia.
+              </p>
+            </div>
+
+            <a href="https://wa.me/5511999999999?text=Quero%20saber%20os%20pre%C3%A7os%20da%20barbearia." class="btn btn-primary" style="margin-top:22px;width:100%;" target="_blank" rel="noopener">
+              Solicitar atendimento
+            </a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipe">
+      <div class="container">
+        <div class="section-tag reveal">Nossa equipe</div>
+        <div class="section-head reveal">
+          <h2>Profissionais que entregam técnica, visão estética e padrão de acabamento.</h2>
+          <p>
+            Apresente os barbeiros da casa com autoridade. Isso gera confiança e valoriza o serviço.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1200&q=80" alt="Barbeiro especialista em fade">
+              <div class="team-role">Especialista em fades</div>
+            </div>
+            <div class="team-body">
+              <h3>Rafael Costa</h3>
+              <p>
+                Referência em low fade, mid fade e high fade. Atua com acabamento preciso e leitura estética
+                personalizada para cada cliente.
+              </p>
+              <div class="skills">
+                <span class="badge">Low Fade</span>
+                <span class="badge">Mid Fade</span>
+                <span class="badge">Acabamento</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80" alt="Barbeiro especialista em barba">
+              <div class="team-role">Especialista em barba</div>
+            </div>
+            <div class="team-body">
+              <h3>Lucas Martins</h3>
+              <p>
+                Focado em barba desenhada, navalha, contorno e visual clássico. Ideal para quem busca presença refinada.
+              </p>
+              <div class="skills">
+                <span class="badge">Barba</span>
+                <span class="badge">Navalha</span>
+                <span class="badge">Clássico</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="team-card reveal">
+            <div class="team-image">
+              <img src="https://images.unsplash.com/photo-1504593811423-6dd665756598?auto=format&fit=crop&w=1200&q=80" alt="Barbeiro especialista em cortes modernos">
+              <div class="team-role">Especialista em estilo</div>
+            </div>
+            <div class="team-body">
+              <h3>Diego Nunes</h3>
+              <p>
+                Trabalha com cortes modernos, risco, textura e finalização para clientes que querem um visual mais ousado.
+              </p>
+              <div class="skills">
+                <span class="badge">Risco</span>
+                <span class="badge">Textura</span>
+                <span class="badge">Visual moderno</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="avaliacoes">
+      <div class="container">
+        <div class="section-tag reveal">Avaliações</div>
+        <div class="section-head reveal">
+          <h2>Depoimentos que ajudam a passar confiança e aumentar a conversão.</h2>
+          <p>
+            Essa parte reforça autoridade e mostra que a experiência da barbearia realmente entrega resultado.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Ambiente absurdo de bonito, atendimento firme e corte impecável. Já virei cliente fixo.”
+            </p>
+            <div class="client">
+              <div class="client-avatar">M</div>
+              <div>
+                <strong>Matheus Oliveira</strong><br>
+                <span style="color:var(--muted)">Cliente recorrente</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Cheguei sem saber qual corte fazer e o barbeiro me indicou um mid fade que ficou muito bom.”
+            </p>
+            <div class="client">
+              <div class="client-avatar">J</div>
+              <div>
+                <strong>João Pedro</strong><br>
+                <span style="color:var(--muted)">Atendimento premium</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “A barba ficou alinhada demais e o acabamento foi um dos melhores que já fiz. Recomendo muito.”
+            </p>
+            <div class="client">
+              <div class="client-avatar">L</div>
+              <div>
+                <strong>Leonardo Silva</strong><br>
+                <span style="color:var(--muted)">Experiência completa</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="container">
+        <div class="section-tag reveal">Galeria</div>
+        <div class="section-head reveal">
+          <h2>Uma amostra visual para destacar cortes, ambiente e o padrão da sua marca.</h2>
+          <p>
+            Essa galeria funciona muito bem para divulgar o espaço, mostrar resultados e deixar o site mais vivo.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-item large reveal">
+            <img src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=80" alt="Cliente em cadeira de barbearia">
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1582095133179-bfd08e2fc6b3?auto=format&fit=crop&w=1200&q=80" alt="Tesouras e ferramentas de barbeiro">
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=1200&q=80" alt="Degradê moderno masculino">
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1593702288056-fd5557270df8?auto=format&fit=crop&w=1200&q=80" alt="Barbeiro aparando cabelo">
+          </div>
+          <div class="gallery-item reveal">
+            <img src="https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?auto=format&fit=crop&w=1200&q=80" alt="Produto para cabelo em barbearia">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box reveal">
+          <h2>Seu visual fala antes de você. Chegue na régua, com presença e corte de respeito.</h2>
+          <p>
+            Agende seu horário, conheça a equipe e venha viver a experiência completa da Imperial Barber Club.
+            Sofisticação, técnica e estilo em um só lugar.
+          </p>
+          <div class="cta-actions">
+            <a href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20agendar%20na%20Imperial%20Barber%20Club." class="btn btn-primary" target="_blank" rel="noopener">Agendar agora</a>
+            <a href="#equipe" class="btn btn-outline">Conhecer a equipe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="localizacao">
+      <div class="container">
+        <div class="section-tag reveal">Localização e contato</div>
+        <div class="section-head reveal">
+          <h2>Fácil de encontrar, simples de entrar em contato e pronto para receber novos clientes.</h2>
+          <p>
+            Troque os dados abaixo pelos dados reais da barbearia e já deixa o site pronto para apresentar.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="panel reveal">
+            <h3 style="font-size:1.9rem;">Fale com a barbearia</h3>
+            <p style="margin-top:10px;color:var(--muted);line-height:1.8;">
+              Essa seção é perfeita para mostrar endereço, telefone, Instagram, WhatsApp e horário.
+            </p>
+
+            <div class="info-list">
+              <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div>
+                  <h4>Endereço</h4>
+                  <p>Av. Exemplo da Barbearia, 245 - Centro, São Paulo - SP</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📞</div>
+                <div>
+                  <h4>Telefone / WhatsApp</h4>
+                  <p>(11) 99999-9999</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">📸</div>
+                <div>
+                  <h4>Instagram</h4>
+                  <p>@imperialbarberclub</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">⏰</div>
+                <div>
+                  <h4>Atendimento</h4>
+                  <p>Seg a Sex: 09h às 20h | Sáb: 09h às 18h</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions" style="margin-top:24px;">
+              <a class="btn btn-primary" href="https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+              <a class="btn btn-outline" href="https://www.instagram.com/" target="_blank" rel="noopener">Abrir Instagram</a>
+            </div>
+          </div>
+
+          <div class="map-box reveal">
+            <iframe
+              title="Mapa da barbearia"
+              src="https://www.google.com/maps?q=São%20Paulo&z=13&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="gap:12px;">
+          <div class="brand-mark">IB</div>
+          <div>
+            <strong>Imperial Barber Club</strong>
+            <small>Estilo, precisão e presença</small>
+          </div>
+        </div>
+        <p style="margin-top:12px;">© <span id="year"></span> Imperial Barber Club. Todos os direitos reservados.</p>
+      </div>
+
+      <div class="socials">
+        <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">⌁</a>
+        <a class="social" href="https://wa.me/5511999999999" target="_blank" rel="noopener" aria-label="WhatsApp">✆</a>
+        <a class="social" href="#inicio" aria-label="Voltar ao topo">↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <button class="whats" onclick="window.open('https://wa.me/5511999999999?text=Ol%C3%A1%2C%20quero%20agendar%20um%20hor%C3%A1rio.', '_blank')" aria-label="Abrir WhatsApp">
+    ✆
+  </button>
+
+  <script>
+    // Header blur on scroll
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const navActions = document.getElementById('navActions');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('mobile-open');
+      navActions.classList.toggle('mobile-open');
+      menuBtn.textContent = navLinks.classList.contains('mobile-open') ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('mobile-open');
+        navActions.classList.remove('mobile-open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    // Carousel
+    const track = document.getElementById('carouselTrack');
+    const slides = Array.from(track.children);
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const dotsWrap = document.getElementById('dots');
+    let currentIndex = 0;
+    let autoPlay;
+
+    slides.forEach((_, index) => {
+      const dot = document.createElement('button');
+      dot.className = 'dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Ir para slide ' + (index + 1));
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsWrap.children);
+
+    function updateCarousel() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+    }
+
+    function goToSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      updateCarousel();
+      resetAutoPlay();
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    function startAutoPlay() {
+      autoPlay = setInterval(() => {
+        currentIndex = (currentIndex + 1) % slides.length;
+        updateCarousel();
+      }, 5000);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlay);
+      startAutoPlay();
+    }
+
+    startAutoPlay();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Keyboard accessibility for carousel
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') goToSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') goToSlide(currentIndex + 1);
+    });
+  </script>
+</body>
+</html>
